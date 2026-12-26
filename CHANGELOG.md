@@ -23,6 +23,12 @@ release opens with what to read before upgrading.
   `<pIsLocked>`.** Its own, else its `<StructReg>`'s (§2.8.6): they were read
   past, so an unavailable entry reported itself available and accepted writes.
 
+### Fixed
+
+- **An `<Enumeration>` can be a `<pIndex>`, `<pAddress>` or `<pLength>`
+  provider.** The reference was refused as "an Enumeration, not an Integer";
+  its integer value is now read, as in a formula.
+
 ## Releases
 
 | Series | Releases | File |
