@@ -29,6 +29,13 @@ release opens with what to read before upgrading.
   provider.** The reference was refused as "an Enumeration, not an Integer";
   its integer value is now read, as in a formula.
 
+### Fixed
+
+- **A feature over a register the device reports unavailable is unavailable.**
+  `is_implemented` and `is_available` also evaluate the predicates of each node
+  the feature takes its value from through `<pValue>`, so `feature_state`
+  reports it, and a write to it is refused as `Unavailable`.
+
 ## Releases
 
 | Series | Releases | File |
