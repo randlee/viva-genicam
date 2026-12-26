@@ -1605,3 +1605,33 @@ fn a_float_reports_its_increment() {
     nodemap.set_float("Exposure", 61.0, &io).expect("write");
     assert_eq!(io.writes_to(0x100), vec![61.0f64.to_le_bytes().to_vec()]);
 }
+
+// ── A string longer than its register ───────────────────────────────────────
+
+/// A `<StringReg>` of 16 bytes, and a `<String>` over it.
+const STRING_XML: &str = r#"
+<RegisterDescription SchemaMajorVersion="1" SchemaMinorVersion="1" SchemaSubMinorVersion="0">
+  <String Name="Label"><pValue>LabelReg</pValue></String>
+  <StringReg Name="LabelReg"><Address>0x100</Address><Length>16</Length><AccessMode>RW</AccessMode><pPort>Device</pPort></StringReg>
+  <Port Name="Device"/>
+</RegisterDescription>"#;
+
+/// A value longer than the register is refused whole, instead of the device
+/// keeping its first 16 bytes; one that fills the register exactly is kept.
+#[test]
+fn a_string_longer_than_its_register_is_refused() {
+    let mut nodemap = nodemap(STRING_XML);
+    let io = MemIo::default();
+    let err = nodemap
+        .set_string("Label", "0123456789ABCDEFG", &io)
+        .expect_err("17 bytes into 16");
+    assert!(matches!(err, GenApiError::InvalidText { .. }), "{err}");
+    assert!(io.writes().is_empty(), "{:?}", io.writes());
+
+    nodemap
+        .set_string("Label", "0123456789ABCDEF", &io)
+        .expect("16 bytes into 16");
+    assert_eq!(io.writes_to(0x100), vec![b"0123456789ABCDEF".to_vec()]);
+    // Bytes, not characters: 9 two-byte characters need 18.
+    assert!(nodemap.set_string("Label", "ééééééééé", &io).is_err());
+}

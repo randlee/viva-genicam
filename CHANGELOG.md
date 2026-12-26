@@ -42,6 +42,11 @@ release opens with what to read before upgrading.
   the increment, and `Node::inc` returns it; it is not verified on writing
   (§2.8.9). `NodeDecl::Float` and `FloatNode` gain `inc` and `p_inc`.
 
+### Fixed
+
+- **A string longer than its register is refused.** `set_string` returns
+  `InvalidText` and writes nothing, where it wrote the first bytes that fit.
+
 ## Releases
 
 | Series | Releases | File |
