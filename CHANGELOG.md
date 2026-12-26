@@ -36,6 +36,12 @@ release opens with what to read before upgrading.
   the feature takes its value from through `<pValue>`, so `feature_state`
   reports it, and a write to it is refused as `Unavailable`.
 
+### Fixed
+
+- **A `<Float>`'s `<Inc>` and `<pInc>` are read.** `FeatureState::range` reports
+  the increment, and `Node::inc` returns it; it is not verified on writing
+  (§2.8.9). `NodeDecl::Float` and `FloatNode` gain `inc` and `p_inc`.
+
 ## Releases
 
 | Series | Releases | File |
