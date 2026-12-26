@@ -17,6 +17,12 @@ release opens with what to read before upgrading.
   declaration order, after the node itself (GenICam Standard v2.1.1 §2.8.5).
   `NodeMeta` gains `value_copies`.
 
+### Fixed
+
+- **A `<StructEntry>` honours `<pIsImplemented>`, `<pIsAvailable>` and
+  `<pIsLocked>`.** Its own, else its `<StructReg>`'s (§2.8.6): they were read
+  past, so an unavailable entry reported itself available and accepted writes.
+
 ## Releases
 
 | Series | Releases | File |
